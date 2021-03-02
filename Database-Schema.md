@@ -11,12 +11,12 @@ Column Name | Data Type | Details
 `email` | string | not null, unique
 `hashedPassword` | binary string | not null
 `imgURL` | string | not null
-`followerId` | integer | not null, foreign key
 `member_since` | date | not null
 
 * SQLAlchemy `One to Many` assocation with `Jokes` 
-* SQLAlchemy `One to Many` assocation with `Threads` 
+* SQLAlchemy `One to Many` assocation with `Comments` 
 * SQLAlchemy `One to Many` assocation with `Messages` 
+* SQLAlchemy `One to Many` assocation with `Likes` 
 * SQLAlchemy `Many to Many` assocation with `Followers` 
 
 
@@ -29,12 +29,12 @@ Column Name | Data Type | Details
 `joke` | string | not null
 `imgURL` | string | not null
 `jokeType` | string | not null
-`likes` | integer | not null
-`threadId` | integer | not null, foreign key
+`commentId` | integer | not null, foreign key
 `timestamp` | datetime | not null
 
 * SQLAlchemy `Many to One` association with `User` 
-* SQLAlchemy `Many to One` association with `Threads` 
+* SQLAlchemy `One to Many` association with `Comments` 
+* SQLAlchemy `One to Many` association with `Likes` 
 
 ## `Messages`
 
