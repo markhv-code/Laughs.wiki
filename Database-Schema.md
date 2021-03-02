@@ -1,6 +1,6 @@
 Schema for PostgreSQL using SQLAlchemy ORM
 
-![Schema Image](./Laughs_Database_Schema.png)
+![Schema Image](./l-db-schema.png)
 
 ## `Users`
 
