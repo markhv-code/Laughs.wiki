@@ -12,7 +12,7 @@ Column Name | Data Type | Details
 `hashedPassword` | binary string | not null
 `imgURL` | string | not null
 `followerId` | integer | not null, foreign key
-`member_since | date | not null
+`member_since` | date | not null
 
 * SQLAlchemy `One to Many` assocation with `Jokes` 
 * SQLAlchemy `One to Many` assocation with `Threads` 
@@ -20,7 +20,7 @@ Column Name | Data Type | Details
 * SQLAlchemy `Many to Many` assocation with `Followers` 
 
 
-## `Joke`
+## `Jokes`
 
 Column Name | Data Type | Details
 ----------- | --------- | -------
