@@ -15,12 +15,11 @@
 ## Joke Questions
 * Logged in users can add a joke via the 'add joke' form (Joke, Joke Type, Optional Picture)
 
-## Find Pet Matches - Specific Pet 
-* Logged in users can view matches for their pets
-* Ordered by match percentage
-
 ## Browse All Jokes
-* All users can browse pets via the Search function in Navigation bar
+* All users can browse jokes via the Search function in Navigation bar
+
+## Threads
+* Logged in users can comment on jokes, creating a thread. 
 
 ## Messaging
 * Logged in users can message other pet owners 
@@ -36,5 +35,5 @@
 * Code snippets to highlight the best code
 
 ## Bonus: Followers
-## Bonus: Advanced Search - Matching pets based off of Joke Type
+## Bonus: Advanced Search - Filtering jokes based off of Joke Type
 ## Bonus: Feed
