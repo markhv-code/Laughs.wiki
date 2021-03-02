@@ -3,13 +3,16 @@
 - [Authorization](https://github.com/markhv-code/Laughs/wiki/User-Stories#authorization)
 - [Sign Up](https://github.com/markhv-code/Laughs/wiki/User-Stories#sign-up)
 - [Nav Bar](https://github.com/markhv-code/Laughs/wiki/User-Stories#nav-bar)
+- [Browse All Jokes](https://github.com/markhv-code/Laughs/wiki/User-Stories#browse-all-jokes)
+- [Create a Joke](https://github.com/markhv-code/Laughs/wiki/User-Stories#create-a-joke)
 - [Messaging](https://github.com/markhv-code/Laughs/wiki/User-Stories#messaging)
 
 # User Story Stretch Goals
+- [Followers](https://github.com/markhv-code/Laughs/wiki/User-Stories#Followers)
 
 
-## Register
-### As an unauthorized user, I want to be able to create an account, so that I can access my own Quests on QuestTrackr.
+## Authorization
+### As an unauthorized user, I want to be able to create an account, so that I can access my own Jokes on Laughs.
 ### Questions
 
 * How will a user login?
@@ -202,23 +205,6 @@ As a **logged-in-user** I want to be able to **message** another user, so that I
   1. **When** I message another user. 
       * **Then** that message will appear in the other users messages.
 
-# User Stories Stretch Goals
-## _Followers_
-
-As a **logged-in-user** I want to be able to **Follow** a user, so that I can keep a record of my **Followers** 
-### Questions
-
-* How would the page let the user know a usr has a “Follower”?
-  * Detail view can contain a list of followers 
-* How would the app update the database with the new follower?
-  * We will use flask to create a new entry in our **Followers** table 
-
-### Acceptance Criteria
-
-**Given** I am a user that’s signed in.
-  1. **When** I click **Follow** 
-      * **Then** a drop down option will appear for which I can view my following. 
-
 ## Logout
 ### As an authorized user, I want to be able to log out of my account, so that I can hide my account information to the rest of the users on this device.
 ### Questions
@@ -256,3 +242,22 @@ As a **logged-in-user** I want to be able to **Follow** a user, so that I can ke
 2. **Given** that I am logged in as the demo user
     * **When** I refresh any page
     * **Then** I should still be logged in
+
+
+# User Stories Stretch Goals
+## _Followers_
+
+As a **logged-in-user** I want to be able to **Follow** a user, so that I can keep a record of my **Followers** 
+### Questions
+
+* How would the page let the user know a usr has a “Follower”?
+  * Detail view can contain a list of followers 
+* How would the app update the database with the new follower?
+  * We will use flask to create a new entry in our **Followers** table 
+
+### Acceptance Criteria
+
+**Given** I am a user that’s signed in.
+  1. **When** I click **Follow** 
+      * **Then** a drop down option will appear for which I can view my following. 
+
