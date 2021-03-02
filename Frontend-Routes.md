@@ -8,13 +8,15 @@ This page documents the User-facing routes: all the routes that the users of the
     * Logo picture of jester hat and tagline "Share your jokes, find new ones, and meet other jesters!"
     * Log In & Sign Up forms will be modal forms
 
+## `/home`
+  * View joke feed 
+  * Create a new joke form
+
 ## `/jokes`
   * Browse all jokes in database
-  * `/jokes/jokeId` detailed view of a joke (including list of that jokes best friends"
-  * Create Joke Profile will be a modal form
 
 ## `/users/userId`
-  * User profile view, see all of their pets listed
+  * User profile view, see all of their jokes listed
 
 ## `/messages`
   * List all people I have messaged or who have messaged me
