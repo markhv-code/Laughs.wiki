@@ -1,19 +1,33 @@
+# User Stories
+
+- [Authorization](https://github.com/markhv-code/Laughs/wiki/User-Stories#authorization)
+- [Sign Up](https://github.com/markhv-code/Laughs/wiki/User-Stories#sign-up)
+- [Nav Bar](https://github.com/markhv-code/Laughs/wiki/User-Stories#nav-bar)
+- [Messaging](https://github.com/markhv-code/Laughs/wiki/User-Stories#messaging)
+
+# User Story Stretch Goals
 
 
 ## Register
 ### As an unauthorized user, I want to be able to create an account, so that I can access my own Quests on QuestTrackr.
 ### Questions
 
-* Will the user enter a username and an email address to signup?
-    * An account can be created with a username
+* How will a user login?
+    * User will login via email or username and password
 * Will we confirm their password during signup?
     * Yes
-* What routes should we use for signup?
-    * `/register` will be our route
+* What routes should we use for login?
+    * POST: log in user
+    * DELETE: log out user
+    * GET: restore session user
 * Where should the user be redirected after signup?
-    * We will take them to make a quest page
+    * Take them to the post a joke page
+* Where should the user be redirected after login?
+    * Personal Joke Newsfeed Page 
 * Will we allow OAuth authentication via a third party?
     * No
+* What will be different on the home view for the logged in user vs not logged in?
+    * The navbar will give the option to sign up or log in if there is no user in session
 * What happens if the user with the username or email already exists?
     * We redirect them back to the `/register` page and let them know
 * What happens if the user enters the wrong password confirmation?
