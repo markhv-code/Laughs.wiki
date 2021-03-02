@@ -1,7 +1,7 @@
 Welcome to the Laughs wiki!
 
 ## What is Laughs? 
-This is a full-stack solo project done by Mark Valdez, for the Academy Full Stack Online course. It is a social platform for finding and sharing the best jokes; named Laughs. The project documentation will be linked here.
+This is a full-stack solo project done by Mark Valdez, for the Academy Full Stack Online course. It is a social platform for finding and sharing the best jokes. The project documentation will be linked here.
 
 ## [[MVP Features List]]
 List of features needed for the minimum viable product, MVP
