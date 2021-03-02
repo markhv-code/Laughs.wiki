@@ -28,62 +28,196 @@
     * No
 * What will be different on the home view for the logged in user vs not logged in?
     * The navbar will give the option to sign up or log in if there is no user in session
-* What happens if the user with the username or email already exists?
-    * We redirect them back to the `/register` page and let them know
-* What happens if the user enters the wrong password confirmation?
-    * We redirect them back to the `/register` page and let them know
-
-### Acceptance Criteria
-1. **Given** that I'm a user who has not signed up yet and
-    * **When** I'm on the `/register` route
-    * **Then** there will be a signup form with an email, username, and password field and a "Register" button to submit the form.
-2. **When** I try to fill out the form with an email or username that already exists with a valid password and press Enter or press the "Register" button
-    * **Then** at the top of the form, I will see a red message `User with that email or username already exists.`
-3. **When** I try to fill out the form with a password shorter than 6 characters and press Enter or press the "Register" button
-    * **Then** at the top of the form, I will see a red message `Password must be at least 6 characters long.`
-4. **When** I try to fill out the form with a valid email, username, and password and press Enter or press the "Register" button
-    * **Then** I will be redirected to the "Make a Quest" page at the `/quests/new`
-5. **Given** that I am a user that just signed up
-    * **When** I refresh the homepage at the `/` route
-    * **Then** I will still be logged in
-
-## Login
-### As an unauthorized user, I want to be able to log in to my account, so that I can access my information on QuestTrackr.
-### Questions
-
-* Will the user use a username or email address to log in?
-    * User will login via username and password
-* What routes should we use for log in?
-    * User will login via `/login` route
-* Where should the user be redirected after login?
-    * User will be redirected to `/users/:id`
-* Will we allow OAuth authentication via a third party?
-    * No
-* What happens if the user doesn't exist yet?
-    * Display the message Invalid Login :( please try again.
-* What happens if the user enters the wrong password?
-    * Display the message Invalid Login :( please try again.
+* What happens if the user doesn't exist/enters bad credentials?
+    * Display the message "Invalid credentials. Please try again."
 * Should this story include allowing a user to reset their password?
     * Not yet -- maybe in a future story
-* Should logging in use session-based or use token-based authentication?
-    * We will use token-based auth for now
 
 ### Acceptance Criteria
-1. **Given** that I'm a logged-out user and
-    * **When** I'm on the `/login` route
-    * **Then** there will be a login form with a username and password field and a "Login" button to submit the form.
-2. **When** I try to fill out the form with an invalid email and password combination and press Enter or press the "Login" button
-    * **Then** at the top of the form, I will see a red message `Invalid Login :( please try again.`
-3. **When** I try to fill out the form with an email that doesn't exist in the system and press Enter or press the "Login" button
-    * **Then** at the top of the form, I will see a red message `Invalid Login :( please try again.`
-4. **When** I try to fill out the form with a valid email and password and press Enter to press the "Login" button
-    * **Then** I will be redirected to the user's homepage at the `/users/:id` route.
-5. **Given** that I am a logged-in user
-    * **When** I refresh the homepage at the `/` route
-    * **Then** I will still be logged in
-6. **Given** that I am a logged-out user
-    * **When** I try to navigate to the homepage at the `/` route
-    * **Then** I will be redirected to the `/login` route
+
+**Given** that I'm a logged-out user and
+
+1. **When** I'm on the `/` route and click "Log In"
+   - **Then** there will be a login form with an email or username and password field and a "Log In" button to submit the form.
+2. **When** I try to fill out the form with an invalid email and password combination and the "Login" button
+   - **Then** at the bottom of the form, I will see a message "Invalid credentials. Please try again."
+3. **When** I try to fill out the form with a valid email and password and press the "Log In" button
+   - **Then** I will stay on the home page, the modal login form will disappear, and the nav bar will update.
+4. **When** I try to click browse jokes 
+   - **Then** I will be rerouted to a search page with a list view of jokes without the ability to like/comment/or follow users
+
+**Given** that I am a logged-in user
+
+1. **When** I refresh a page
+   - **Then** I will still be logged in and stay on that page
+2. **When** I try to click browse jokes 
+   - **Then** I will be rerouted to a search page with a list view of jokes and all their details, plus profile access 
+
+## _Sign Up_
+
+As an **unauthorized user**, I want to **be able to sign up for the website via a signup form**, so that I can **access Laughs**.
+
+### Questions
+
+- Will the user enter a username and an email address to signup?
+  - User will enter a username and email address to signup.
+- Will we confirm their password during signup?
+  - User will confirm the password through a confirm password field.
+- What route should we use for signup?
+  - The form will use a method of `POST` with an action of `/api/user`
+- Where should the user be redirected after signup?
+  - Profile Page
+- What happens if the user with the username or email already exists?
+  - Display error
+- What happens if the user enters the wrong password confirmation?
+  - Display error
+- How will we protect from cross-site request forgery?
+  - We will use the `csurf` package
+- Will any extra information be requested?
+  - We will give an option to upload a profile picture
+
+### Acceptance Criteria
+
+**Given** that I'm a logged-out user and
+
+1. **When** I'm on the `/` route and click "Sign Up"
+   - **Then** there will be a sign-up form with an email or username and password field and a "Sign-Up" button
+2. **When** I try to fill out the form with any invalid or non-unique information
+   - **Then** at the bottom of the form, I will see corresponding errors.
+3. **When** I try to fill out the form with a valid username, email and password and press the "Sign-Up" button
+   - **Then** I will be redirected to my profile page, the modal login form will disappear, and the nav bar will update.
+
+## _Nav Bar_
+
+As a **logged-in or logged-out user**, I want to **see a Nav Bar** at the top of the page, so I can **navigate between pages and logout**.
+
+### Questions
+
+- What will the nav bar allow the user to do?
+  - Navigate between pages and logout
+- What links will there be in the nav bar?
+  - Logged in:
+    - Browse Jokes, My Jokes, profile dropdown
+  - Logged out:
+    - Browse Jokes, Log In, Sign Up
+- What will be displayed on the user profile dropdown?
+  - Username, email, messages, logout
+- How will the nav bar allow a user to logout?
+  - There will be an option to logout on the profile dropdown
+- When a user clicks the logout button, what page will they be redirected to?
+  - Splash Page
+
+### Acceptance Criteria
+
+**Given** that I am a **logged-in user**
+
+1. **When** I click logout
+   - **Then** the navbar will be updated, and I will be redirected to the Splash Page
+2. **When** I click on "Browse Jokes"
+   - **Then** I will be redirected via the href on the anchor tag to `/jokes`.
+3. **When** I click on "My Jokes" 
+   - **Then** I will be redirected via the href on the anchor tag to `/users/:UserId(\\d+)`
+4. **When** I click on "Messages" in the profile dropdown
+   - **Then** I will be redirected via the href on the anchor tag to `/messages` where the id is the current user
+   - I will see a list of the people I have messaged 
+5. **When** I click on a users name in the list of people messaged
+   - **Then** I will be directed to `/messages/:UserId(\\d+)` where userId is the other user I am messaging.
+
+## _Browse All Jokes_
+
+As a **logged in user** I want to **see a list of all the jokes on site**
+
+### Questions
+
+- How many jokes will the user be able to see on the screen at a time?
+  - All jokes will be listed by order of creation with the newest at the top
+- How will users narrow down the search criteria?
+  - Filter jokes by type
+- What information will users be able to see on jokes in the list?
+  - Basic information including `username` and `type`
+  - The `name` of the joke will have an anchor with an href to the detailed view of that joke (`/jokes/:id(\\d+)`). 
+- What route is used to view jokes?
+  - A `GET` request to `/api/jokes`
+
+### Acceptance Criteria
+
+**Given** that I am a **logged-in user**
+
+1. **When** I use the option to view jokes
+   - **Then** a list of all jokes shows up ordered by creation date until you add a filter for best match.
+2. **When** I click on a specific joke
+   - **Then** I will be redirect to `/jokes/:id(\\d+)`
+
+**Given** that I am a **non logged-in user**
+
+1. **When** I use the option to view jokes
+   - **Then** a list of all jokes shows up ordered by creation date 
+2. **When** I click on a specific joke
+   - **Then** I will be prompted to create an account to view that jokes profile.
+
+## _Create a Joke_
+
+As a **registered user**, I want to **add a new pet**, so that I and others can **view and match with them**.
+
+### Questions
+
+- What route will be used to get to the "Create a Joke Profile" form?
+  - User will be directed to a "Create a Joke Profile" form via the `/jokes/new` route
+  - The form will use a method of `POST` with an action of `/api/jokes`
+- What fields will be shown on the form?
+  - Everything from Joke Table
+  - `userId` will be set on the backend to id of user who is logged in and creating the pet profile
+- What happens when a user enters invalid credentials?
+  - Display errors
+- Where will we redirect a user after creating a joke profile?
+  - To that detailed view page of the newly created joke profile (`/jokes/:jokeId(\\d+)`)
+- What happens if a joke already exists with the same name?
+  - jokes can have the same name
+- How will we protect from cross-site request forgery?
+  - We will use the `csurf` package
+
+### Acceptance Criteria
+
+**Given** that I am a **logged-in user**
+
+1. **When** I fill in the joke profile form with valid information
+   - **Then** the new joke appears listed
+2. - **When** I add invalid or missing information to the form and attempt to submit
+   - **Then** the form validations fail and return me to the form with an error message.
+
+## _Messaging_
+
+As a **logged-in-user** I want to be able to **message** another user, so that I can **interact with other users**.
+
+### Questions
+
+* Who can a user message?
+  * Any other user by clicking on the "send message" button on the users profile 
+* How would the user see messages they have already sent/received
+  * Via the profile dropdown menu
+
+### Acceptance Criteria
+
+**Given** I am a user that’s signed in.
+  1. **When** I message another user. 
+      * **Then** that message will appear in the other users messages.
+
+# User Stories Stretch Goals
+## _Followers_
+
+As a **logged-in-user** I want to be able to **Follow** a user, so that I can keep a record of my **Followers** 
+### Questions
+
+* How would the page let the user know a usr has a “Follower”?
+  * Detail view can contain a list of followers 
+* How would the app update the database with the new follower?
+  * We will use flask to create a new entry in our **Followers** table 
+
+### Acceptance Criteria
+
+**Given** I am a user that’s signed in.
+  1. **When** I click **Follow** 
+      * **Then** a drop down option will appear for which I can view my following. 
 
 ## Logout
 ### As an authorized user, I want to be able to log out of my account, so that I can hide my account information to the rest of the users on this device.
@@ -104,7 +238,7 @@
     * **Then** the server will redirect to the `/login` route
 
 ## Demo User
-### As a prospective user who just wants to demo QuestTrackr, I want to be able to try out the site with a demo user login via a single click on the login and signup form, so that I can access QuestTrackr without having to go through the trouble of creating a new account.
+### As a prospective user who just wants to demo Laughs, I want to be able to try out the site with a demo user login via a single click on the login and signup form, so that I can access Laughs without having to go through the trouble of creating a new account.
 ### Questions
 
 * Will the user enter a username or an email address to login?
@@ -122,110 +256,3 @@
 2. **Given** that I am logged in as the demo user
     * **When** I refresh any page
     * **Then** I should still be logged in
-
-## See all Quests
-### As a logged in user, I want to be able to see all of the quests, so that I can know what I can do next.
-### Questions
-
-* What quests will a logged in user be able to see on the homepage `/`?
-    * A logged-in user will be able to see all the quests anyone has made that are still incomplete.
-* How will a user narrow down the quests shown on the homepage?
-    * The logged-in user will be able to select a Category from a dropdown to filter results
-
-### Acceptance Criteria
-
-1. **Given** that I am a logged in user
-    * **When** I am on the homepage `/`
-    * **Then** I should see all the quests that fit into the category selected (defaults to `incomplete`)
-2. **Given** that I am a logged in user
-    * **When** I am on the homepage `/`
-    * **Then** I should be able to choose a Category to narrow the results with a dropdown menu
-
-## Create a Quest
-### As a logged in user, I want to be able to make a quest, so that I can keep track of the quests I want to do.
-### Questions
-
-* How will a logged in user create a quest?
-    * A logged-in user will be able to go to the `/quests/new` route to create a quest
-* What will a logged in user see at the `/quests/new` route?
-    * A logged-in user will see a form that requires the following fields:
-        * Name
-        * Description
-        * Start Date
-        * Deadline
-        * XP Value
-        * Whether or not the quest is a Raid or Solo
-* How will the user submit the new quest?
-    * The user will click on a `Create Quest` button on the `/quests/new` route
-
-### Acceptance Criteria
-
-1. **Given** that I am a logged in user
-    * **When** I am on any page
-    * **Then** I should be able to click a link that directs me to the `/quests/new` route to make a new quest
-2. **Given** that I am a logged in user
-    * **When** I am on the `/quests/new` route
-    * **Then** I should be able to submit a new quest by filling out the required fields and clicking the `Create Quest` button
-
-## Delete a Quest
-### As a logged in user, I want to be able to delete my quests, so that I can remove any quests I no longer want to do.
-### Questions
-
-* How will a user delete their quests?
-    * Users will see a `Delete Quest` button on each of the quests they have made
-* Which quests can a user delete?
-    * Users will only be able to delete the quests they have created.
-
-### Acceptance Criteria
-
-1. **Given** that I am a logged in user
-    * **When** I am on any page that shows some number of quests created by me
-    * **Then** I should be able to see `Delete Quest` buttons on the quests that I created
-2. **Given** that I am a logged in user
-    * **When** I click on a `Delete Quest`
-    * **Then** I should see a popup asking me to confirm the deletion of the quest
-3. **Given** that I am a logged in user and I have clicked on a `Delete Quest` button
-    * **When** I click on the `Confirm` button
-    * **Then** the quest I have choosen should get deleted
-
-## Mark a Quest as Completed
-### As a logged in user, I want to be able to mark a quest as completed if I have completed all the subquests for it (if any exist), so that I know which quests are done and I can get the XP points.
-### Questions
-
-* How will a logged in user mark a quest they have signed up for as completed?
-    * The user will be able to click on a `Mark Completed` button
-* What happens after the user clicks on the `Mark Completed` button
-    * If all the steps are completed, then the quest's status will update to have a `Completed Date` and the user will gain the amount of XP points that was registered with the quest at the time of its creation.
-
-### Acceptance Criteria
-
-1. **Given** that I am a logged in user
-    * **When** I click on the `Mark Completed` button on one of my quests and I have completed the requirements for it
-    * **Then** the Quest should update to show that it is completed and my XP should increase by the appropriate amount
-2. **Given** that I am a logged in user
-    * **When** I click on the `Mark Completed` button on one of my quests and I have not completed the requirements for it
-    * **Then** the Quests should not update and I should see a message that lets me know that I have not completed the requirements for the quest
-
-## See people signed up for a Quest
-### As a logged in user, I want to be able to see who else is doing
-### Questions
-
-* 
-
-<!-- ### Acceptance Criteria -->
-
-## See User's Quest
-### As a logged in user, I want to be able to see the quests that I have signed up for on my page, so that I can keep track of the quests I want to do.
-<!-- ### Questions -->
-
-<!-- ### Acceptance Criteria -->
-
-## See User's XP Status
-### As a logged in user, I want to be able to see the amount of XP I currently have, so that I know my level and general quest summary.
-### Questions
-
-## See User's Quest Completion Summary
-### As a logged in user, I want to be able to see my own quest summary, so that I know how many quests I have completed and how many I have incomplete.
-
-## See the Categories
-### As a logged in user, I want to be able to see all the Categories available to me when I create a quest, so that I know what I can categorize my quests as.
