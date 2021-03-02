@@ -14,7 +14,7 @@ Column Name | Data Type | Details
 `member_since` | date | not null
 
 * SQLAlchemy `One to Many` assocation with `Jokes` 
-* SQLAlchemy `One to Many` assocation with `Comments` 
+* SQLAlchemy `One to Many` assocation with `Threads` 
 * SQLAlchemy `One to Many` assocation with `Messages` 
 * SQLAlchemy `One to Many` assocation with `Likes` 
 * SQLAlchemy `Many to Many` assocation with `Followers` 
@@ -29,11 +29,11 @@ Column Name | Data Type | Details
 `joke` | string | not null
 `imgURL` | string | not null
 `jokeType` | string | not null
-`commentId` | integer | not null, foreign key
+`threadId` | integer | not null, foreign key
 `timestamp` | datetime | not null
 
 * SQLAlchemy `Many to One` association with `User` 
-* SQLAlchemy `One to Many` association with `Comments` 
+* SQLAlchemy `One to Many` association with `Threads` 
 * SQLAlchemy `One to Many` association with `Likes` 
 
 ## `Messages`
@@ -59,5 +59,29 @@ Column Name | Data Type | Details
 
 
 * SQLAlchemy `Many to Many` association with `Users`
+
+## `Likes`
+
+Column Name | Data Type | Details
+----------- | --------- | -------
+`id` | integer | not null, primary key
+`userId` | integer | not null, foreign key
+`jokeid` | integer | not null, foreign key
+
+
+* SQLAlchemy `Many to One` association with `Users`
+* SQLAlchemy `Many to One` association with `Jokes`
+
+## `Threads`
+
+Column Name | Data Type | Details
+----------- | --------- | -------
+`id` | integer | not null, primary key
+`userId` | integer | not null, foreign key
+`comment` | string | not null
+
+
+* SQLAlchemy `One to Many` association with `Users`
+* SQLAlchemy `One to One` association with `Jokes`
 
 
