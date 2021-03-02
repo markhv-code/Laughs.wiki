@@ -8,11 +8,16 @@ Column Name | Data Type | Details
 ----------- | --------- | -------
 `id` | integer | not null, primary key
 `username` | string | not null, unique
-`hashedPassword` | binary string | not null
 `email` | string | not null, unique
+`hashedPassword` | binary string | not null
+`imgURL` | string | not null
+`followerId` | integer | not null, foreign key
+`member_since | date | not null
 
-* SQLAlchemy `One to Many` assocation with `Pets` 
+* SQLAlchemy `One to Many` assocation with `Jokes` 
+* SQLAlchemy `One to Many` assocation with `Threads` 
 * SQLAlchemy `One to Many` assocation with `Messages` 
+* SQLAlchemy `Many to Many` assocation with `Followers` 
 
 
 ## `Joke`
@@ -21,19 +26,15 @@ Column Name | Data Type | Details
 ----------- | --------- | -------
 `id` | integer | not null, primary key
 `userId` | integer | not null, foreign key
-`name` | string | not null
-`age` | integer | not null
-`petType` | string | not null
+`joke` | string | not null
 `imgURL` | string | not null
-`energy` | integer | not null
-`social` | integer | not null
-`behaved` | integer | not null
-`size` | integer | not null
-`env` | integer | not null
-`description` | text | nullable
+`jokeType` | string | not null
+`likes` | integer | not null
+`threadId` | integer | not null, foreign key
+`timestamp` | datetime | not null
 
 * SQLAlchemy `Many to One` association with `User` 
-* SQLAlchemy `Many to Many` association with `BestFriends` 
+* SQLAlchemy `Many to One` association with `Threads` 
 
 ## `Messages`
 
@@ -53,10 +54,10 @@ Column Name | Data Type | Details
 Column Name | Data Type | Details
 ----------- | --------- | -------
 `id` | integer | not null, primary key
-`frmBPPetId` | integer | not null, foreign key
-`ToBFPetId` | integer | not null, foreign key
+`userId` | integer | not null, foreign key
+`followerid` | integer | not null, foreign key
 
 
-* SQLAlchemy `Many to Many` association with `Pets`
+* SQLAlchemy `Many to Many` association with `Users`
 
 
