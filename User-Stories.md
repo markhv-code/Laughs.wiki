@@ -6,6 +6,8 @@
 - [Browse All Jokes](https://github.com/markhv-code/Laughs/wiki/User-Stories#browse-all-jokes)
 - [Create a Joke](https://github.com/markhv-code/Laughs/wiki/User-Stories#create-a-joke)
 - [Messaging](https://github.com/markhv-code/Laughs/wiki/User-Stories#messaging)
+- [Log Out](https://github.com/markhv-code/Laughs/wiki/User-Stories#log-out)
+- [Demo User](https://github.com/markhv-code/Laughs/wiki/User-Stories#demo-user)
 
 # User Story Stretch Goals
 - [Followers](https://github.com/markhv-code/Laughs/wiki/User-Stories#Followers)
